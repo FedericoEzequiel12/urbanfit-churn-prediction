@@ -1,0 +1,8 @@
+# Dependencias de ejecución del script batch UrbanFit (compatibilidad Python 3.13 por comprobar).
+# Antes de la entrega: instalar y verificar en un entorno limpio; fijar versiones exactas
+# de la sesión de entrenamiento, especialmente scikit-learn, xgboost y cloudpickle.
+numpy>=2.2,<2.4
+pandas>=2.2,<2.3
+scikit-learn>=1.5,<1.9
+xgboost>=2.1,<4
+cloudpickle>=3,<4
