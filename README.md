@@ -13,6 +13,14 @@ El repositorio contiene el modelo XGBoost entrenado (models/urbanfit_pipeline_v1
 Se realizó una prueba funcional en un entorno nuevo de Google Colab con Python 3.13.18, descargando el proyecto desde GitHub y ejecutando el modelo sin volver a entrenarlo. La prueba produjo correctamente 10 predicciones y 10 registros de bitácora.
 
 La prueba confirma el funcionamiento del flujo batch utilizado, aunque no reemplaza las verificaciones de compatibilidad en otros entornos ni la comparación con las predicciones del notebook original.
+
+29-11
+El repositorio contiene el modelo XGBoost entrenado (`models/urbanfit_pipeline_v1.pkl`, versión v1), el script independiente de predicción por lotes (`scripts/predecir_lote.py`), el notebook del proyecto y los archivos de dependencias.
+
+Se realizó una prueba funcional en Google Colab con Python 3.13.18, descargando el repositorio desde GitHub y ejecutando el modelo sin volver a entrenarlo. Se generaron correctamente 10 predicciones y 10 registros de bitácora, disponibles en la carpeta `outputs/`.
+
+Las versiones del entorno de ejecución probado están documentadas en `requirements.txt`. Queda pendiente confirmar su coincidencia con el entorno original de entrenamiento y completar los controles finales de reproducibilidad.
+
 ## Datos
 
 Fuente: [Gym Churn Prediction Dataset (Dirty Version) — Kaggle](https://www.kaggle.com/datasets/mlnexus/gym-churn-prediction-dataset-dirty-version). Véase `data/README.md` para descargarlo. Verificar licencia y aprobación docente. No subir datos con identificadores personales reales.
