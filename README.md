@@ -7,7 +7,12 @@ UrbanFit es una cadena ficticia de gimnasios. El proyecto analiza el riesgo de c
 ## Estado del repositorio
 
 Este paquete inicial contiene la exportación Python del notebook V2 del grupo, el script ejecutable `scripts/predecir_lote.py` recuperado del bloque comentado y la documentación. **NO contiene todavía el artefacto real entrenado `urbanfit_pipeline_v1.pkl`, ni resultados reales de producción ni el notebook `.ipynb` original.** Se deben incorporar desde Colab antes de declarar la entrega completa.
+29-11
+El repositorio contiene el modelo XGBoost entrenado (models/urbanfit_pipeline_v1.pkl, versión v1), el script independiente de predicción por lotes (scripts/predecir_lote.py), la documentación y las dependencias de ejecución.
 
+Se realizó una prueba funcional en un entorno nuevo de Google Colab con Python 3.13.18, descargando el proyecto desde GitHub y ejecutando el modelo sin volver a entrenarlo. La prueba produjo correctamente 10 predicciones y 10 registros de bitácora.
+
+La prueba confirma el funcionamiento del flujo batch utilizado, aunque no reemplaza las verificaciones de compatibilidad en otros entornos ni la comparación con las predicciones del notebook original.
 ## Datos
 
 Fuente: [Gym Churn Prediction Dataset (Dirty Version) — Kaggle](https://www.kaggle.com/datasets/mlnexus/gym-churn-prediction-dataset-dirty-version). Véase `data/README.md` para descargarlo. Verificar licencia y aprobación docente. No subir datos con identificadores personales reales.
@@ -67,6 +72,34 @@ El notebook V2 contiene comparaciones de línea base, XGBoost y Regresión Logí
 - [ ] Comparar clases y probabilidades con la ejecución de Colab.
 - [ ] Adjuntar ejemplo real anonimizado de la entrada, salida y bitácora, según acuerdo del grupo.
 - [ ] Validar la documentación y comandos desde otra computadora.
+
+## Prueba de despliegue independiente 29-11
+
+**Entorno utilizado:** Google Colab, Python 3.13.18.
+
+**Procedimiento:** descarga del repositorio desde GitHub, instalación de dependencias mediante `requirements.txt`, verificación con `pip check` y ejecución independiente del script de predicción por lotes.
+
+**Modelo:** `models/urbanfit_pipeline_v1.pkl` (XGBoost, versión v1).
+
+**Resultados verificados:**
+- 10 casos procesados.
+- 10 predicciones generadas correctamente.
+- 10 registros JSONL de bitácora.
+- Probabilidades de abandono y clasificaciones binarias generadas.
+- Registro de fecha y hora, tiempo de ejecución y resumen de entrada.
+
+**Comando ejecutado:**
+
+```bash
+python scripts/predecir_lote.py \
+  --modelo models/urbanfit_pipeline_v1.pkl \
+  --entrada entrada_prueba.csv \
+  --salida predicciones_prueba.csv \
+  --bitacora bitacora_prueba.jsonl
+```
+
+**Resultado:** prueba funcional satisfactoria del despliegue por lotes, sin necesidad de volver a entrenar el modelo.
+
 
 ## Equipo
 
